@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CE MEMORY - 极简中英对照记忆工具</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --border-width: 2px;
+            --shadow-offset: 4px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 顶部导航风格 */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: var(--border-width) solid var(--text-color);
+            background-image: radial-gradient(#000 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.9;
+        }
+
+        header h1 {
+            background: #fff;
+            display: inline-block;
+            padding: 10px 20px;
+            border: var(--border-width) solid var(--text-color);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--text-color);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 20px;
+            background: #fff;
+            display: inline-block;
+            padding: 5px 10px;
+        }
+
+        /* 按钮风格 */
+        .btn {
+            display: inline-block;
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            padding: 16px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            border: var(--border-width) solid var(--text-color);
+            margin-top: 30px;
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            box-shadow: 2px 2px 0 var(--text-color);
+            transform: translate(2px, 2px);
+        }
+
+        /* 核心功能卡片 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            border: var(--border-width) solid var(--text-color);
+            padding: 30px;
+            background: var(--bg-color);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--text-color);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .feature-card h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        /* 列表风格 */
+        ul.checklist {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul.checklist li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        ul.checklist li::before {
+            content: "";
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: #000;
+            margin-right: 12px;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-top: 80px;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 6px;
+        }
+
+        /* 隐私与页脚 */
+        .privacy-note {
+            background-color: var(--bg-color);
+            border: var(--border-width) solid var(--text-color);
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--text-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 20px;
+            border-top: var(--border-width) solid var(--text-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        footer a {
+            color: var(--text-color);
+            text-decoration: none;
+            border-bottom: 2px solid var(--text-color);
+        }
+
+        footer a:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* PWA 提示 */
+        .pwa-badge {
+            display: inline-block;
+            border: 1px solid var(--text-color);
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            vertical-align: middle;
+            background: #000;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CE MEMORY</h1>
+        <p class="subtitle">极简中英对照记忆工具</p>
+        <p>助你高效记忆单词与专业表达，数据完全自主掌控。</p>
+        <a href="https://kaiyq.github.io/ce-memory/" class="btn" target="_blank">立即开始使用 &rarr;</a>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2 class="section-title">应用介绍</h2>
+            <p>
+                CE MEMORY 是一款采用<strong>黑白像素风格设计</strong>的极简工具，专为英语学习者和需要积累专业术语的人士打造。告别繁杂的功能，回归记忆的本质。
+            </p>
+            <p>
+                无论你是想记录翻译术语、积累地道表达，还是通过闪卡模式进行自我测试，CE MEMORY 都能为你提供最纯粹的体验。
+            </p>
+        </section>
+
+        <section>
+            <h2 class="section-title">核心功能</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>⚡️ 闪卡复习</h3>
+                    <p>核心复习模式，通过点击翻转卡片来测试记忆。支持复习全部条目或针对特定标签进行强化训练。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🏷️ 标签管理</h3>
+                    <p>支持自定义标签分类，让你的词库井井有条。你可以按学科、场景或难度来组织你的学习内容。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔍 智能检索</h3>
+                    <p>强大的搜索与筛选功能。支持按中文、英文关键词或标签搜索，也能通过日期筛选查看“本周新增”。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📱 离线可用 (PWA)</h3>
+                    <p>支持 PWA 技术，可直接安装到手机主屏幕，像原生 App 一样流畅使用，且无需网络连接。</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">数据自由与隐私</h2>
+            <div class="privacy-note">
+                <h3>🔒 你的数据属于你</h3>
+                <ul class="checklist">
+                    <li><strong>本地存储：</strong> 所有数据保存在你的浏览器中，不会上传至任何云端服务器。</li>
+                    <li><strong>自由导出：</strong> 支持导出为 CSV（Excel可用）或 JSON 格式，方便备份或迁移。</li>
+                    <li><strong>无广告：</strong> 极简设计，无干扰，专注于学习本身。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section style="text-align: center; margin: 50px 0;">
+            <h3>准备好开始积累你的知识库了吗？</h3>
+            <p>无需下载安装包，打开浏览器即可使用。</p>
+            <a href="https://kaiyq.github.io/ce-memory/" class="btn">访问网页版 / 安装 PWA</a>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Developed by Qin Yukai</p>
+        <p>Copyright © 2026 CE MEMORY. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
